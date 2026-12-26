@@ -36,13 +36,13 @@ export function FloatingCart() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
                 <ShoppingBag size={18} />
               </span>
-              <span className="flex-1 text-left text-sm font-bold">
+              <span className="min-w-0 flex-1 truncate text-left text-sm font-bold">
                 Ver pedido
                 <span className="ml-1.5 font-medium text-white/80">
                   · {count} {plural(count, "producto", "productos")}
                 </span>
               </span>
-              <span className="font-display text-xl font-semibold tabular-nums">{formatPrice(subtotal)}</span>
+              <span className="shrink-0 font-display text-xl font-semibold tabular-nums">{formatPrice(subtotal)}</span>
             </motion.button>
           ) : (
             <button

@@ -36,7 +36,7 @@ export function Sheet({
       : { hidden: { opacity: 0, scale: 0.96, y: 16 }, shown: { opacity: 1, scale: 1, y: 0 } };
 
   const panelClass = !isDesktop
-    ? "inset-x-0 bottom-0 h-[92svh] rounded-t-[1.75rem]"
+    ? "inset-x-0 bottom-0 h-[94svh] rounded-t-[1.75rem]"
     : desktop === "side"
       ? "right-0 top-0 h-full w-[460px] rounded-l-[1.75rem]"
       : "left-1/2 top-1/2 h-[min(86vh,780px)] w-[min(92vw,720px)] -translate-x-1/2 -translate-y-1/2 rounded-[1.75rem]";

@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="relative border-t border-white/[0.06] pb-32 pt-16 md:pb-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <Logo size={52} />

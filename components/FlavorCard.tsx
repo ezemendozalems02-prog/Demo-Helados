@@ -32,14 +32,14 @@ export function FlavorCard({ flavor, onAdd }: { flavor: Flavor; onAdd: (f: Flavo
           {cat?.short}
         </span>
         {flavor.tag && (
-          <span className="absolute right-2.5 top-2.5 rounded-full bg-ink/70 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-gold backdrop-blur-md">
+          <span className="absolute bottom-2.5 left-2.5 rounded-full sm:bottom-auto sm:left-auto sm:right-2.5 sm:top-2.5 bg-ink/70 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-gold backdrop-blur-md">
             {flavor.tag}
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <h3 className="font-display text-[1.3rem] font-semibold leading-[1.1] text-cream sm:text-[1.45rem]">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <h3 className="font-display break-words text-[1.2rem] font-semibold leading-[1.1] text-cream sm:text-[1.45rem]">
           {flavor.name}
         </h3>
         <p className="mt-1.5 line-clamp-3 flex-1 text-[0.78rem] leading-relaxed text-mist sm:text-[0.82rem]">

@@ -41,7 +41,7 @@ export function MenuSection() {
   ];
 
   return (
-    <section id="carta" className="relative py-20 sm:py-28">
+    <section id="carta" className="relative py-14 sm:py-28">
       <div className="ambient left-[-10%] top-40 h-96 w-96 bg-brand-blue/60" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
@@ -160,7 +160,7 @@ export function MenuSection() {
 
 function FlavorGrid({ items, onAdd }: { items: Flavor[]; onAdd: (f: Flavor) => void }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
       {items.map((f, i) => (
         <motion.div
           key={f.id}

@@ -19,10 +19,10 @@ export function SectionHeading({
         {eyebrow}
         {centered && <span className="h-px w-8 bg-gold/60" />}
       </p>
-      <h2 className="mt-4 font-display text-[2.35rem] leading-[1.05] font-medium tracking-tight text-cream sm:text-5xl">
+      <h2 className="mt-4 text-balance font-display text-[2.1rem] leading-[1.05] font-medium tracking-tight text-cream sm:text-5xl">
         {title}
       </h2>
-      {description && <p className="mt-4 text-[0.95rem] leading-relaxed text-mist">{description}</p>}
+      {description && <p className="mt-3 text-[0.9rem] sm:mt-4 sm:text-[0.95rem] leading-relaxed text-mist">{description}</p>}
     </Reveal>
   );
 }

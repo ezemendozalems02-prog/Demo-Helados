@@ -13,9 +13,9 @@ const pillars = [
 
 export function AboutSection() {
   return (
-    <section id="nosotros" className="relative overflow-hidden py-20 sm:py-28">
+    <section id="nosotros" className="relative overflow-hidden py-14 sm:py-28">
       <div className="ambient left-1/2 top-1/3 h-[28rem] w-[28rem] -translate-x-1/2 bg-choco" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
         {/* Composición editorial */}
         <Reveal className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative">
@@ -65,7 +65,7 @@ export function AboutSection() {
             </p>
           </Reveal>
 
-          <div className="mt-9 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+          <div className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {pillars.map((p, i) => (
               <Reveal key={p.title} delay={0.15 + i * 0.07}>
                 <div className="flex h-full gap-3 rounded-2xl glass p-4 xl:flex-col">

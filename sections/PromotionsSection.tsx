@@ -27,7 +27,7 @@ export function PromotionsSection() {
   const { openOrder } = useStore();
 
   return (
-    <section id="promociones" className="relative py-20 sm:py-28">
+    <section id="promociones" className="relative py-14 sm:py-28">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Promociones"
@@ -35,7 +35,7 @@ export function PromotionsSection() {
           description="Combos pensados para la mesa grande, el finde o para darte un gusto especial."
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {promotions.map((promo, i) => {
             const saving = promo.regularPrice ? promo.regularPrice - promo.price : 0;
             return (
@@ -61,7 +61,7 @@ export function PromotionsSection() {
                   className={`absolute inset-0 -z-10 bg-gradient-to-tr ${accentGlow[promo.accent]} via-transparent to-transparent opacity-80`}
                 />
 
-                <div className="absolute left-4 top-4 flex gap-2">
+                <div className="absolute left-4 right-4 top-4 flex flex-wrap gap-2">
                   {promo.badge && (
                     <span className="rounded-full bg-ink/70 px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-gold backdrop-blur-md">
                       {promo.badge}
@@ -74,7 +74,7 @@ export function PromotionsSection() {
                   )}
                 </div>
 
-                <div className="p-5 sm:p-6">
+                <div className="p-5 pt-14 sm:p-6">
                   <h3 className="font-display text-[2.2rem] font-semibold leading-none text-cream">{promo.title}</h3>
                   <p className="mt-2 max-w-sm text-[0.85rem] leading-relaxed text-cream/75">{promo.description}</p>
                   <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
@@ -84,7 +84,7 @@ export function PromotionsSection() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5 flex items-end justify-between gap-4">
+                  <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
                     <div>
                       {promo.regularPrice && (
                         <p className="text-sm text-mist line-through decoration-brand-pink/70">

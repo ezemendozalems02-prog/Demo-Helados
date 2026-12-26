@@ -16,7 +16,7 @@ export function FormatsSection() {
   const { openOrder } = useStore();
 
   return (
-    <section id="delivery" className="relative py-20 sm:py-28">
+    <section id="delivery" className="relative py-14 sm:py-28">
       <div className="ambient right-[-8%] top-24 h-96 w-96 bg-brand-pink/60" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
@@ -28,7 +28,7 @@ export function FormatsSection() {
         {/* Pasos */}
         <ol className="mx-auto mb-10 flex max-w-2xl items-center justify-between gap-2">
           {steps.map((s, i) => (
-            <li key={s} className="flex flex-1 items-center gap-2">
+            <li key={s} className="flex flex-1 flex-col items-center gap-2 text-center sm:flex-row sm:text-left">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/40 font-display text-base text-gold">
                 {i + 1}
               </span>
@@ -54,7 +54,7 @@ export function FormatsSection() {
                 width={640}
                 ratio={0.7}
                 sizes="(max-width: 640px) 40vw, (max-width: 1024px) 50vw, 33vw"
-                className="w-[38%] shrink-0 sm:aspect-[10/7] sm:w-full"
+                className="w-[34%] shrink-0 sm:aspect-[10/7] sm:w-full"
                 imgClassName="group-hover:scale-105"
               />
               {p.badge && (
@@ -62,8 +62,8 @@ export function FormatsSection() {
                   {p.badge}
                 </span>
               )}
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+                <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1.5">
                   <h3 className="font-display text-[1.9rem] font-semibold leading-none text-cream">{p.name}</h3>
                   <p className="font-display text-[1.5rem] font-semibold leading-none text-gold">{formatPrice(p.price)}</p>
                 </div>
@@ -108,7 +108,7 @@ export function FormatsSection() {
         </div>
 
         {/* Info de envío */}
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex items-center gap-4 rounded-2xl glass p-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-pink/15 text-brand-pink">
               <Bike size={20} strokeWidth={1.6} />

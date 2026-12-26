@@ -361,7 +361,7 @@ function CheckoutStep({ onSent }: { onSent: () => void }) {
           })}
         </div>
 
-        <div className="mt-5 grid gap-3.5">
+        <div className="mt-5 grid grid-cols-1 gap-3.5">
           <Field id="name" label="Nombre y apellido" error={errors.name}>
             <input
               id="field-name"
@@ -393,7 +393,7 @@ function CheckoutStep({ onSent }: { onSent: () => void }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}
               >
-                <div className="grid gap-3.5">
+                <div className="grid grid-cols-1 gap-3.5">
                   <Field id="address" label="Dirección de entrega" error={errors.address}>
                     <input
                       id="field-address"
@@ -523,7 +523,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={`field-${id}`} className="mb-1.5 flex items-center justify-between text-[0.78rem] font-semibold text-cream/90">
         {label}
         {optional && <span className="font-normal text-mist/70">Opcional</span>}

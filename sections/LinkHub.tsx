@@ -106,35 +106,35 @@ export function LinkHub() {
         />
       </div>
 
-      <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-5 pb-16 pt-24 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-28">
+      <div className="mx-auto grid min-h-[100svh] max-w-6xl grid-cols-1 content-center items-center gap-8 px-4 pb-12 pt-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-28">
         {/* Marca */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center text-center lg:items-start lg:text-left"
+          className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left"
         >
           <div className="relative">
             <div className="absolute inset-0 -z-10 rounded-full bg-gold/20 blur-2xl" />
-            <Logo size={104} className="drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]" />
+            <Logo size={104} className="h-[84px] w-[84px] sm:h-[104px] sm:w-[104px] drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]" />
           </div>
 
-          <h1 className="mt-7 font-display text-[3.4rem] font-medium uppercase leading-none tracking-[0.12em] text-cream sm:text-7xl">
+          <h1 className="mt-5 font-display text-[clamp(2.5rem,13.5vw,3.4rem)] font-medium uppercase leading-none tracking-[0.1em] sm:mt-7 sm:tracking-[0.12em] text-cream sm:text-7xl">
             {business.name}
           </h1>
 
-          <div className="mt-4 flex items-center gap-3">
-            <span className="h-px w-8 bg-gold/70" />
-            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.42em] text-gold">
+          <div className="mt-3 flex items-center gap-2.5 sm:mt-4 sm:gap-3">
+            <span className="h-px w-5 bg-gold/70 sm:w-8" />
+            <span className="whitespace-nowrap text-[0.66rem] font-semibold uppercase tracking-[0.3em] sm:text-[0.7rem] sm:tracking-[0.42em] text-gold">
               {business.tagline}
             </span>
-            <span className="h-px w-8 bg-gold/70" />
+            <span className="h-px w-5 bg-gold/70 sm:w-8" />
           </div>
 
-          <p className="mt-8 max-w-md font-display text-[1.85rem] italic leading-tight text-cream sm:text-4xl">
+          <p className="mt-5 max-w-md text-balance font-display text-[1.6rem] sm:mt-8 italic leading-tight text-cream sm:text-4xl">
             “{business.headline}”
           </p>
-          <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-mist">{business.subheadline}</p>
+          <p className="mt-3 max-w-sm text-balance text-[0.9rem] sm:mt-4 sm:text-[0.95rem] leading-relaxed text-mist">{business.subheadline}</p>
 
           <div className="mt-6 hidden flex-wrap items-center gap-x-5 gap-y-2 text-xs text-mist lg:flex">
             <span className="inline-flex items-center gap-1.5">
@@ -147,28 +147,28 @@ export function LinkHub() {
         </motion.div>
 
         {/* Accesos */}
-        <div className="mx-auto w-full max-w-md lg:max-w-none">
-          <ul className="flex flex-col gap-3">
+        <div className="mx-auto w-full min-w-0 max-w-md lg:max-w-none">
+          <ul className="flex flex-col gap-2.5 sm:gap-3">
             {links.map((link, i) => {
               const content = (
                 <>
                   <span
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 ${accentStyles[link.accent]}`}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 sm:h-12 sm:w-12 ${accentStyles[link.accent]}`}
                   >
                     {link.icon}
                   </span>
                   <span className="min-w-0 flex-1 text-left">
-                    <span className="block text-[0.82rem] font-semibold uppercase tracking-[0.18em] text-cream">
+                    <span className="block text-[0.8rem] font-semibold uppercase tracking-[0.14em] sm:text-[0.82rem] sm:tracking-[0.18em] text-cream">
                       {link.title}
                     </span>
-                    <span className="mt-0.5 block truncate text-[0.85rem] text-mist">{link.subtitle}</span>
+                    <span className="mt-0.5 block text-[0.8rem] leading-snug sm:text-[0.85rem] text-mist">{link.subtitle}</span>
                   </span>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-mist transition-all duration-300 group-hover:border-gold/50 group-hover:bg-gold group-hover:text-ink">
                     <ArrowUpRight size={16} strokeWidth={1.8} className="transition-transform duration-300 group-hover:rotate-45" />
                   </span>
                 </>
               );
-              const cls = `group flex w-full items-center gap-4 rounded-[1.35rem] glass p-3.5 pr-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 active:scale-[0.985] ${glowStyles[link.accent]}`;
+              const cls = `group flex w-full items-center gap-3 rounded-[1.35rem] glass p-3 pr-3.5 sm:gap-4 sm:p-3.5 sm:pr-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 active:scale-[0.985] ${glowStyles[link.accent]}`;
               return (
                 <motion.li
                   key={link.title}
