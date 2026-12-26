@@ -497,9 +497,9 @@ function CheckoutStep({ onSent }: { onSent: () => void }) {
         <button
           type="button"
           onClick={submit}
-          className="flex w-full items-center justify-center gap-2.5 rounded-full bg-wa py-4 text-[0.85rem] font-extrabold uppercase tracking-[0.08em] text-[#062b14] shadow-[0_12px_32px_-12px_rgba(37,211,102,0.8)] transition hover:brightness-105 active:scale-[0.98]"
+          className="flex w-full items-center justify-center gap-2.5 rounded-full bg-wa px-5 py-3.5 text-[0.78rem] font-extrabold uppercase tracking-[0.04em] sm:py-4 sm:text-[0.85rem] sm:tracking-[0.08em] text-[#062b14] shadow-[0_12px_32px_-12px_rgba(37,211,102,0.8)] transition hover:brightness-105 active:scale-[0.98]"
         >
-          <WhatsAppIcon size={20} /> Confirmar pedido por WhatsApp
+          <WhatsAppIcon size={20} className="shrink-0" /> Confirmar pedido por WhatsApp
         </button>
         <p className="mt-2.5 text-center text-[0.7rem] leading-snug text-mist">
           Se abre WhatsApp con tu pedido listo. El pedido se confirma cuando envíes el mensaje.
