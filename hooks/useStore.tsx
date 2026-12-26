@@ -52,6 +52,8 @@ interface StoreValue {
   closeCart: () => void;
 
   order: OrderRequest | null;
+  orderNonce: number;
+  cartNonce: number;
   openOrder: (req: OrderRequest) => void;
   closeOrder: () => void;
 
@@ -70,6 +72,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [customer, setCustomer] = useState<CustomerData>(emptyCustomer);
   const [cartOpen, setCartOpen] = useState(false);
   const [order, setOrder] = useState<OrderRequest | null>(null);
+  const [orderNonce, setOrderNonce] = useState(0);
+  const [cartNonce, setCartNonce] = useState(0);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const toastId = useRef(0);
 
@@ -147,12 +151,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       cartOpen,
       openCart: () => {
         setOrder(null);
+        setCartNonce((n) => n + 1);
         setCartOpen(true);
       },
       closeCart: () => setCartOpen(false),
       order,
+      orderNonce,
+      cartNonce,
       openOrder: (req) => {
         setCartOpen(false);
+        setOrderNonce((n) => n + 1);
         setOrder(req);
       },
       closeOrder: () => setOrder(null),
@@ -160,7 +168,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       toast,
       dismissToast,
     };
-  }, [items, hydrated, bump, mode, customer, cartOpen, order, toasts, addItem, setQty, removeItem, clearCart, toast, dismissToast]);
+  }, [items, hydrated, bump, mode, customer, cartOpen, order, orderNonce, cartNonce, toasts, addItem, setQty, removeItem, clearCart, toast, dismissToast]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

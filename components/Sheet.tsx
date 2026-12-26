@@ -14,12 +14,15 @@ export function Sheet({
   onClose,
   label,
   desktop = "side",
+  instanceKey = 0,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   label: string;
   desktop?: "side" | "center";
+  /** cambia en cada apertura para montar un panel nuevo */
+  instanceKey?: number;
   children: ReactNode;
 }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -41,7 +44,7 @@ export function Sheet({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={label}>
+        <div key={`sheet-${instanceKey}`} className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={label}>
           <motion.div
             className="absolute inset-0 bg-black/65 backdrop-blur-sm"
             initial={{ opacity: 0 }}

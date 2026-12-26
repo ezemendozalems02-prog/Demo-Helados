@@ -48,7 +48,7 @@ export function FloatingCart() {
             <button
               type="button"
               onClick={openCart}
-              className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full glass text-cream shadow-xl"
+              className="pointer-events-auto hidden h-14 w-14 items-center justify-center rounded-full glass text-cream shadow-xl md:flex"
               aria-label="Ver pedido"
             >
               <ShoppingBag size={20} strokeWidth={1.7} />

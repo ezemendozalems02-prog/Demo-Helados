@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowLeft,
   Bike,
@@ -35,7 +35,7 @@ type Step = "cart" | "checkout" | "sent";
 
 export function CartDrawer() {
   const store = useStore();
-  const { cartOpen, closeCart, items, count } = store;
+  const { cartOpen, closeCart, items, count, cartNonce } = store;
   const [step, setStep] = useState<Step>("cart");
 
   // Al abrir, vuelve al carrito (salvo que haya quedado en "enviado" con items)
@@ -50,7 +50,7 @@ export function CartDrawer() {
   const title = step === "cart" ? "Tu pedido" : step === "checkout" ? "Datos de entrega" : "¡Listo!";
 
   return (
-    <Sheet open={cartOpen} onClose={closeCart} label="Carrito de compras" desktop="side">
+    <Sheet open={cartOpen} onClose={closeCart} label="Carrito de compras" desktop="side" instanceKey={cartNonce}>
       <div className="relative flex shrink-0 items-center gap-3 px-5 pb-3 pt-4 sm:px-6 sm:pt-6">
         {step === "checkout" && (
           <button
@@ -80,23 +80,11 @@ export function CartDrawer() {
         </button>
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
-        {step === "cart" && (
-          <Pane key="cart">
-            <CartStep onContinue={() => setStep("checkout")} />
-          </Pane>
-        )}
-        {step === "checkout" && (
-          <Pane key="checkout">
-            <CheckoutStep onSent={() => setStep("sent")} />
-          </Pane>
-        )}
-        {step === "sent" && (
-          <Pane key="sent">
-            <SentStep onBack={() => setStep("cart")} />
-          </Pane>
-        )}
-      </AnimatePresence>
+      <Pane key={step}>
+        {step === "cart" && <CartStep onContinue={() => setStep("checkout")} />}
+        {step === "checkout" && <CheckoutStep onSent={() => setStep("sent")} />}
+        {step === "sent" && <SentStep onBack={() => setStep("cart")} />}
+      </Pane>
     </Sheet>
   );
 }
@@ -106,7 +94,6 @@ function Pane({ children }: { children: ReactNode }) {
     <motion.div
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -24 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="flex min-h-0 flex-1 flex-col"
     >
@@ -153,11 +140,9 @@ function CartStep({ onContinue }: { onContinue: () => void }) {
     <>
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 sm:px-6">
         <ul className="flex flex-col gap-2.5">
-          <AnimatePresence initial={false}>
-            {items.map((item) => (
-              <CartRow key={item.key} item={item} />
-            ))}
-          </AnimatePresence>
+          {items.map((item) => (
+            <CartRow key={item.key} item={item} />
+          ))}
         </ul>
       </div>
 
@@ -185,10 +170,8 @@ function CartRow({ item }: { item: CartItem }) {
 
   return (
     <motion.li
-      layout
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, x: -40, height: 0, marginTop: 0, transition: { duration: 0.25 } }}
       className="overflow-hidden rounded-2xl glass"
     >
       <div className="p-4">
@@ -240,12 +223,11 @@ function CartRow({ item }: { item: CartItem }) {
         </div>
       </div>
 
-      <AnimatePresence>
-        {confirming && (
+      {confirming && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
             className="overflow-hidden border-t border-brand-pink/25 bg-brand-pink/[0.08]"
           >
             <div className="flex items-center justify-between gap-3 px-4 py-3">
@@ -272,7 +254,6 @@ function CartRow({ item }: { item: CartItem }) {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
     </motion.li>
   );
 }
@@ -406,14 +387,11 @@ function CheckoutStep({ onSent }: { onSent: () => void }) {
             />
           </Field>
 
-          <AnimatePresence initial={false}>
-            {mode === "delivery" && (
+          {mode === "delivery" && (
               <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25 }}
               >
                 <div className="grid gap-3.5">
                   <Field id="address" label="Dirección de entrega" error={errors.address}>
@@ -459,7 +437,6 @@ function CheckoutStep({ onSent }: { onSent: () => void }) {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
 
           <Field id="notes" label="Observaciones del pedido" optional>
             <textarea
@@ -502,18 +479,15 @@ function CheckoutStep({ onSent }: { onSent: () => void }) {
           Ver el mensaje que se va a enviar
           <ChevronDown size={16} className={`transition-transform ${showPreview ? "rotate-180" : ""}`} />
         </button>
-        <AnimatePresence initial={false}>
           {showPreview && (
             <motion.pre
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
               className="mt-2 overflow-hidden whitespace-pre-wrap break-words rounded-2xl bg-[#0b1410] p-4 font-sans text-[0.78rem] leading-relaxed text-[#d9f5e3] ring-1 ring-wa/20"
             >
               {message}
             </motion.pre>
           )}
-        </AnimatePresence>
       </div>
 
       <div

@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, Check, ChevronRight, Minus, Plus, Search, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Sheet } from "@/components/Sheet";
 import { SmartImage } from "@/components/SmartImage";
 import { categoryTone } from "@/components/FlavorCard";
@@ -10,7 +10,7 @@ import { categories, flavors, presentations, promotions } from "@/data/config";
 import { useStore } from "@/hooks/useStore";
 import { formatPrice, normalize, plural } from "@/lib/format";
 import { flavorName } from "@/lib/order";
-import type { FlavorCategory, ItemKind } from "@/lib/types";
+import type { FlavorCategory, ItemKind, OrderRequest } from "@/lib/types";
 
 interface Target {
   kind: ItemKind;
@@ -41,36 +41,38 @@ function resolveTarget(kind: ItemKind, id: string): Target | null {
   return { kind, id, name: p.name, price: p.price, maxFlavors: p.maxFlavors, subtitle: p.description };
 }
 
+function initialState(order: OrderRequest): { target: Target | null; selected: string[] } {
+  if (order.kind === "choose") return { target: null, selected: order.preset ?? [] };
+  const t = resolveTarget(order.kind, order.id);
+  const preset = (order.preset ?? []).filter((fid) => {
+    const f = flavors.find((x) => x.id === fid);
+    return f && (!t?.allowed || t.allowed.includes(f.category));
+  });
+  return { target: t, selected: t ? preset.slice(0, t.maxFlavors) : [] };
+}
+
 export function OrderModal() {
-  const { order, closeOrder, addItem, toast, openCart } = useStore();
-  const [target, setTarget] = useState<Target | null>(null);
-  const [selected, setSelected] = useState<string[]>([]);
+  const { order, orderNonce, closeOrder } = useStore();
+  // Conserva el último pedido para que el contenido no desaparezca durante la animación de cierre.
+  const last = useRef<OrderRequest | null>(order);
+  if (order) last.current = order;
+
+  return (
+    <Sheet open={!!order} onClose={closeOrder} label="Armá tu pedido" desktop="center" instanceKey={orderNonce}>
+      {last.current && <OrderFlow order={last.current} />}
+    </Sheet>
+  );
+}
+
+function OrderFlow({ order }: { order: OrderRequest }) {
+  const { closeOrder, addItem, toast, openCart } = useStore();
+  const [init] = useState(() => initialState(order));
+  const [target, setTarget] = useState<Target | null>(init.target);
+  const [selected, setSelected] = useState<string[]>(init.selected);
   const [qty, setQty] = useState(1);
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<"todos" | FlavorCategory>("todos");
-  const [cameFromChooser, setCameFromChooser] = useState(false);
-
-  // Inicializa el estado cada vez que se abre el modal.
-  useEffect(() => {
-    if (!order) return;
-    setQty(1);
-    setQuery("");
-    setCat("todos");
-    if (order.kind === "choose") {
-      setTarget(null);
-      setSelected(order.preset ?? []);
-      setCameFromChooser(true);
-    } else {
-      const t = resolveTarget(order.kind, order.id);
-      setTarget(t);
-      const preset = (order.preset ?? []).filter((fid) => {
-        const f = flavors.find((x) => x.id === fid);
-        return f && (!t?.allowed || t.allowed.includes(f.category));
-      });
-      setSelected(t ? preset.slice(0, t.maxFlavors) : []);
-      setCameFromChooser(false);
-    }
-  }, [order]);
+  const cameFromChooser = order.kind === "choose";
 
   const available = useMemo(() => {
     const q = normalize(query);
@@ -126,10 +128,10 @@ export function OrderModal() {
   };
 
   const full = target ? selected.length >= target.maxFlavors : false;
-  const presetName = order?.kind === "choose" && order.preset?.[0] ? flavorName(order.preset[0]) : null;
+  const presetName = order.kind === "choose" && order.preset?.[0] ? flavorName(order.preset[0]) : null;
 
   return (
-    <Sheet open={!!order} onClose={closeOrder} label="Armá tu pedido" desktop="center">
+    <>
       {/* Encabezado */}
       <div className="relative flex shrink-0 items-start gap-3 px-5 pb-4 pt-4 sm:px-6 sm:pt-6">
         {target && cameFromChooser && (
@@ -165,14 +167,12 @@ export function OrderModal() {
         </button>
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
-        {!target ? (
+      {!target ? (
           /* ---------- Paso 1: formato ---------- */
           <motion.div
             key="formats"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.25 }}
             className="min-h-0 flex-1 overflow-y-auto px-5 pb-8 sm:px-6"
           >
@@ -209,9 +209,8 @@ export function OrderModal() {
           /* ---------- Paso 2: gustos ---------- */
           <motion.div
             key="flavors"
-            initial={{ opacity: 0, x: 20 }}
+            initial={cameFromChooser ? { opacity: 0, x: 20 } : false}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
             transition={{ duration: 0.25 }}
             className="flex min-h-0 flex-1 flex-col"
           >
@@ -230,26 +229,16 @@ export function OrderModal() {
                 </span>
               </div>
               <div className="mt-2.5 flex min-h-9 flex-wrap gap-2">
-                <AnimatePresence initial={false}>
                   {selected.length === 0 && (
-                    <motion.p
-                      key="empty"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="py-1.5 text-[0.8rem] text-mist/80"
-                    >
-                      Todavía no elegiste gustos.
-                    </motion.p>
+                    <p className="py-1.5 text-[0.8rem] text-mist/80">Todavía no elegiste gustos.</p>
                   )}
                   {selected.map((id) => (
                     <motion.button
                       key={id}
                       type="button"
-                      layout
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.8 }}
+                      transition={{ duration: 0.2 }}
                       onClick={() => toggle(id)}
                       className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-pink/15 pl-3.5 pr-2 text-[0.8rem] font-semibold text-[#f7a3c3] ring-1 ring-brand-pink/35"
                       aria-label={`Quitar ${flavorName(id)}`}
@@ -258,7 +247,6 @@ export function OrderModal() {
                       <X size={14} />
                     </motion.button>
                   ))}
-                </AnimatePresence>
               </div>
             </div>
 
@@ -379,7 +367,6 @@ export function OrderModal() {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
-    </Sheet>
+    </>
   );
 }
