@@ -41,7 +41,7 @@ export function Header() {
           tabIndex={y > 280 ? 0 : -1}
         >
           <Logo size={34} />
-          <span className="font-display text-lg uppercase tracking-[0.22em] text-cream">{business.name}</span>
+          <span className="whitespace-nowrap font-display text-base uppercase tracking-[0.18em] text-cream sm:text-lg sm:tracking-[0.22em]">{business.name}</span>
         </button>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Secciones">

@@ -28,7 +28,7 @@ export function FormatsSection() {
         {/* Pasos */}
         <ol className="mx-auto mb-10 flex max-w-2xl items-center justify-between gap-2">
           {steps.map((s, i) => (
-            <li key={s} className="flex flex-1 flex-col items-center gap-2 text-center sm:flex-row sm:text-left">
+            <li key={s} className="flex flex-1 flex-col items-center gap-2 self-start text-center sm:flex-row sm:self-center sm:text-left">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/40 font-display text-base text-gold">
                 {i + 1}
               </span>
