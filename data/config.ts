@@ -31,6 +31,8 @@ export const business = {
    */
   whatsapp: "5490000000000",
 
+  // Reemplazar por el enlace real "Pedir reseñas" del Perfil de Empresa en Google
+  googleReviewUrl: "https://www.google.com/maps",
   instagram: {
     handle: "@montecarlo.heladeria",
     /** PLACEHOLDER: reemplazar por la URL real de la cuenta */

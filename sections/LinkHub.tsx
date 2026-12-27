@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, Clock, Gift, MapPin, Sparkles, Truck } from "lucide-react";
+import { ArrowUpRight, BookOpen, Clock, Gift, MapPin, Star, Truck } from "lucide-react";
 import type { ReactNode } from "react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { Logo } from "@/components/Logo";
@@ -62,11 +62,11 @@ export function LinkHub() {
       onClick: () => scrollToId("promociones"),
     },
     {
-      title: "Sobre nosotros",
-      subtitle: "Descubrí la experiencia Monte Carlo.",
-      icon: <Sparkles size={20} strokeWidth={1.6} />,
+      title: "Dejar una reseña",
+      subtitle: "Contanos tu experiencia en Google.",
+      icon: <Star size={20} strokeWidth={1.6} />,
       accent: "choco",
-      onClick: () => scrollToId("nosotros"),
+      href: business.googleReviewUrl,
     },
     {
       title: "Instagram",
