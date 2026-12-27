@@ -111,7 +111,7 @@ export function MenuSection() {
         <AnimatePresence mode="wait">
           <motion.div
             key={`${filter}-${q}`}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -164,7 +164,7 @@ function FlavorGrid({ items, onAdd }: { items: Flavor[]; onAdd: (f: Flavor) => v
       {items.map((f, i) => (
         <motion.div
           key={f.id}
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.55, delay: (i % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}

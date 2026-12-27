@@ -41,7 +41,7 @@ export function PromotionsSection() {
             return (
               <motion.article
                 key={promo.id}
-                initial={{ opacity: 0, y: 22 }}
+                initial={{ y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.65, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}

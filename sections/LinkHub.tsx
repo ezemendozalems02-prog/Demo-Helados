@@ -109,7 +109,7 @@ export function LinkHub() {
       <div className="mx-auto grid min-h-[100svh] max-w-6xl grid-cols-1 content-center items-center gap-8 px-4 pb-12 pt-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-28">
         {/* Marca */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left"
@@ -172,7 +172,7 @@ export function LinkHub() {
               return (
                 <motion.li
                   key={link.title}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.35 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
                 >
@@ -190,17 +190,14 @@ export function LinkHub() {
             })}
           </ul>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.6 }}
+          <div
             className="mt-6 flex flex-col items-center gap-3 text-center lg:hidden"
           >
             <p className="inline-flex items-center gap-1.5 text-xs text-mist">
               <MapPin size={13} className="text-gold" /> {business.address}
             </p>
             <DemoBadge />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

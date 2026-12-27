@@ -42,7 +42,7 @@ export function FormatsSection() {
           {presentations.map((p, i) => (
             <motion.article
               key={p.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
@@ -86,7 +86,7 @@ export function FormatsSection() {
           <motion.button
             type="button"
             onClick={() => scrollToId("promociones")}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
